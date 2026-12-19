@@ -13,7 +13,18 @@ TEXT = (
 )
 
 
+def check_line(line):
+    # Grandma gets plain nouns only: rectangles, behave,
+    # apologize. No jargon is allowed past this gate.
+    words = line.split()
+    assert words[0] == "Grandma,"
+    assert "rectangles" in words
+    assert words[-1] == "apologize."
+    return line
+
+
 def main():
+    check_line(TEXT)
     assert "\n" not in TEXT and len(TEXT.split()) <= 25, TEXT
     out = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
